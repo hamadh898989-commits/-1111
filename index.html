@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك أسئلة كيمياء - المخاليط والعناصر والمركبات</title>
+    <style>
+        :root {
+            --primary-color: #87CEEB; /* لون سماوي */
+            --secondary-color: #4a90e2;
+            --correct-color: #4CAF50;
+            --incorrect-color: #f44336;
+            --light-color: #f5f5f5;
+            --dark-color: #333;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f8ff;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background-color: #3a7bd5;
+        }
+        
+        .btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .question-container {
+            text-align: right;
+        }
+        
+        .question {
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .options {
+            margin-bottom: 20px;
+        }
+        
+        .option {
+            display: block;
+            background-color: var(--light-color);
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .option:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .option.selected {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .option.correct {
+            background-color: var(--correct-color);
+            color: white;
+        }
+        
+        .option.incorrect {
+            background-color: var(--incorrect-color);
+            color: white;
+        }
+        
+        .timer {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: var(--dark-color);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .progress {
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--secondary-color);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background-color: rgba(76, 175, 80, 0.1);
+            border-left: 4px solid var(--correct-color);
+        }
+        
+        .feedback.incorrect {
+            background-color: rgba(244, 67, 54, 0.1);
+            border-left: 4px solid var(--incorrect-color);
+        }
+        
+        .result-container {
+            text-align: center;
+        }
+        
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin: 20px 0;
+        }
+        
+        .result-details {
+            text-align: right;
+            margin-top: 20px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .sound-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--dark-color);
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .info-text {
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .credits {
+            margin-top: 30px;
+            padding: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            font-size: 16px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .credits h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .credits p {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .question {
+                font-size: 18px;
+            }
+            
+            .timer {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>بنك أسئلة كيمياء</h1>
+            <h2>المخاليط والعناصر والمركبات</h2>
+        </header>
+        
+        <!-- شاشة البداية -->
+        <div id="start-screen" class="card">
+            <h2>بيانات الطالب</h2>
+            <div class="form-group">
+                <label for="student-name">اسم الطالب:</label>
+                <input type="text" id="student-name" placeholder="أدخل اسمك الكامل">
+            </div>
+            <div class="form-group">
+                <label for="student-class">الشعبة:</label>
+                <select id="student-class">
+                    <option value="">اختر الشعبة</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                </select>
+            </div>
+            <div class="info-text">
+                عدد الأسئلة: 50 سؤال | زمن الاختبار: 30 دقيقة | لا يمكنك تخطي السؤال بدون إجابة
+            </div>
+            <button id="start-btn" class="btn">بدء الاختبار</button>
+        </div>
+        
+        <!-- شاشة الاختبار -->
+        <div id="quiz-screen" class="hidden">
+            <div class="timer" id="timer">30:00</div>
+            
+            <div class="progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div id="progress-text">السؤال 1 من 50</div>
+            </div>
+            
+            <div class="card question-container">
+                <div class="question" id="question-text"></div>
+                <div class="options" id="options-container"></div>
+                
+                <div class="feedback" id="feedback"></div>
+                
+                <button id="next-btn" class="btn" disabled>التالي</button>
+            </div>
+        </div>
+        
+        <!-- شاشة النتائج -->
+        <div id="result-screen" class="card hidden">
+            <div class="result-container">
+                <h2>نتيجة الاختبار</h2>
+                <div class="score" id="score">0%</div>
+                <div id="student-info"></div>
+                
+                <div class="result-details">
+                    <h3>التغذية الراجعة:</h3>
+                    <div id="feedback-summary"></div>
+                </div>
+                
+                <!-- قسم أسماء الطلاب القائمين على العمل -->
+                <div class="credits">
+                    <h3>اسماء الطلاب القائمين على العمل:</h3>
+                    <p>القائد: حمد السعدان</p>
+                    <p>أسامة العدواني</p>
+                    <p>فهد الزهراني</p>
+                    <p>تركي الفروان</p>
+                    <p>سهيل القرني</p>
+                    <p>حسين الغداف</p>
+                    <p>عبدالملك السنيد</p>
+                    <p>محمد صخر السالم</p>
+                </div>
+                
+                <button id="restart-btn" class="btn">إعادة الاختبار</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="sound-toggle" id="sound-toggle">
+        🔊
+    </div>
+
+    <script>
+        // بيانات الأسئلة
+        const questions = [
+            {
+                question: "العنصر هو مادة:",
+                options: [
+                    "أ. تتكون من نوع واحد من الذرات",
+                    "ب. تتكون من أكثر من نوع من الذرات",
+                    "ج. لا تحتوي على أي ذرات"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن العنصر لا يمكن تجزئته كيميائيًا، ويتكوّن من نوع واحد فقط من الذرات مثل الأوكسجين أو الحديد"
+            },
+            {
+                question: "المركب هو مادة:",
+                options: [
+                    "أ. لا يمكن تحليلها",
+                    "ب. تتكون من اتحاد عنصرين أو أكثر",
+                    "ج. تتكون من نوع واحد من الذرات"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن المركب ينتج من اتحاد عنصرين أو أكثر بنسبة ثابتة، مثل الماء (H₂O)"
+            },
+            {
+                question: "المحلول هو:",
+                options: [
+                    "أ. خليط متجانس من مادتين أو أكثر",
+                    "ب. مادة نقية",
+                    "ج. عنصر كيميائي"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن المحلول يتكوّن من مذيب ومذاب يمتزجان بشكل متجانس لا يمكن تمييز مكوناتهما"
+            },
+            {
+                question: "النسبة المئوية للكتلة تُحسب من العلاقة:",
+                options: [
+                    "أ. كتلة المذاب ÷ كتلة المحلول × 100",
+                    "ب. كتلة المذيب ÷ كتلة المذاب × 100",
+                    "ج. كتلة المحلول ÷ كتلة المذاب × 100"
+                ],
+                correctAnswer: 0,
+                explanation: "لأنها تعبر عن مقدار المذاب مقارنة بكتلة المحلول الكلية مضروبًا في 100 لإيجاد النسبة"
+            },
+            {
+                question: "وحدة قياس الكتلة في النظام الدولي هي:",
+                options: [
+                    "أ. المتر",
+                    "ب. الكيلوغرام",
+                    "ج. اللتر"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن الكيلوغرام هو الوحدة الأساسية المعتمدة عالميًا لقياس الكتلة"
+            },
+            {
+                question: "العنصر الذي يرمز له بالرمز (O) هو:",
+                options: [
+                    "أ. الأوكسجين",
+                    "ب. الهيدروجين",
+                    "ج. النيتروجين"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن الرمز (O) يُستخدم عالميًا للدلالة على عنصر الأوكسجين في الجدول الدوري"
+            },
+            {
+                question: "الماء يتكون من:",
+                options: [
+                    "أ. عنصري الهيدروجين والأوكسجين",
+                    "ب. عنصري الكربون والحديد",
+                    "ج. عنصر واحد فقط"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن الماء مركب كيميائي ناتج من اتحاد ذرتين من الهيدروجين مع ذرة واحدة من الأوكسجين"
+            },
+            {
+                question: "المخلوط الذي لا يمكن تمييز مكوناته بالعين يسمى:",
+                options: [
+                    "أ. مخلوط غير متجانس",
+                    "ب. مخلوط متجانس",
+                    "ج. عنصر"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن مكوناته تمتزج بانتظام مثل محلول السكر في الماء فلا يمكن تمييزها"
+            },
+            {
+                question: "جميع العناصر تتكون من:",
+                options: [
+                    "أ. ذرات",
+                    "ب. مركبات",
+                    "ج. محاليل"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن الذرة هي أصغر وحدة للمادة تحتفظ بخواص العنصر"
+            },
+            {
+                question: "العنصر الذي لا يمكن تقسيمه بطرق كيميائية هو:",
+                options: [
+                    "أ. المركب",
+                    "ب. العنصر",
+                    "ج. المحلول"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن العنصر مادة نقية لا يمكن تحليلها إلى مواد أبسط بالتفاعلات الكيميائية"
+            },
+            {
+                question: "يختلف المركب عن المخلوط في أن المركب:",
+                options: [
+                    "أ. يمكن فصله بطرق فيزيائية",
+                    "ب. له تركيب ثابت",
+                    "ج. يحتفظ كل مكون بصفاته"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن المركب يتكوّن من اتحاد عناصر بنسبة محددة وثابتة لا تتغير"
+            },
+            {
+                question: "عند إذابة السكر في الماء ينتج:",
+                options: [
+                    "أ. محلول متجانس",
+                    "ب. محلول غير متجانس",
+                    "ج. مركب جديد"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن مكونات المحلول تمتزج تمامًا ولا يمكن تمييزها بالعين"
+            },
+            {
+                question: "يطلق على المادة التي تذوب في مادة أخرى اسم:",
+                options: [
+                    "أ. المذيب",
+                    "ب. المذاب",
+                    "ج. المحلول"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن المذاب هو الجزء الذي يختفي داخل المذيب مكوّنًا المحلول"
+            },
+            {
+                question: "عند زيادة كمية المذاب في المحلول فإن تركيزه:",
+                options: [
+                    "أ. يقل",
+                    "ب. يزداد",
+                    "ج. لا يتغير"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن زيادة المذاب تعني زيادة النسبة بين المذاب والمذيب"
+            },
+            {
+                question: "السبب في ذوبان الملح في الماء هو:",
+                options: [
+                    "أ. تشابه في القطبية بينهما",
+                    "ب. اختلاف في الشحنة الكهربائية",
+                    "ج. وجود روابط فلزية"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن الماء والملح كلاهما مواد قطبية فتحدث تجاذبات كهربائية بينهما"
+            },
+            {
+                question: "يتشابه العنصر والمركب في أنهما:",
+                options: [
+                    "أ. مواد نقية",
+                    "ب. يمكن فصلهما بطرق فيزيائية",
+                    "ج. يتغيران بسهولة"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن كلًا منهما يتكوّن من مادة واحدة بتركيب محدد"
+            },
+            {
+                question: "يمكن وصف المحلول بأنه:",
+                options: [
+                    "أ. خليط غير متجانس",
+                    "ب. خليط متجانس",
+                    "ج. مركب كيميائي"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن مكوناته تمتزج بشكل موحد ولا يمكن تمييزها"
+            },
+            {
+                question: "ذوبان الشاي في الماء يُعد مثالًا على:",
+                options: [
+                    "أ. تفاعل كيميائي",
+                    "ب. محلول متجانس",
+                    "ج. محلول غير متجانس"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن عملية الذوبان لا تغير في التركيب الكيميائي للشاي"
+            },
+            {
+                question: "عند تبخر الماء من محلول الملح يبقى:",
+                options: [
+                    "أ. الملح فقط",
+                    "ب. الماء فقط",
+                    "ج. مركب جديد"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن التبخر يزيل المذيب (الماء) ويبقى المذاب (الملح)"
+            },
+            {
+                question: "المادة التي لا يمكن تجزئتها إلى مواد أبسط تُسمى:",
+                options: [
+                    "أ. مركب",
+                    "ب. عنصر",
+                    "ج. محلول"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن العنصر هو أبسط صورة للمادة ولا يمكن تحليله كيميائيًا"
+            },
+            {
+                question: "إذا كانت كتلة المذاب 20 جم وكتلة المحلول 200 جم، فإن النسبة المئوية للكتلة تساوي:",
+                options: [
+                    "أ. 10%",
+                    "ب. 20%",
+                    "ج. 5%"
+                ],
+                correctAnswer: 0,
+                explanation: "النسبة = (20 ÷ 200) × 100 = 10%"
+            },
+            {
+                question: "لتحديد ما إذا كانت المادة عنصرًا أم مركبًا يمكن استخدام:",
+                options: [
+                    "أ. اختبار الذوبان",
+                    "ب. التحليل الكيميائي",
+                    "ج. التسخين فقط"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن التحليل الكيميائي يوضح ما إذا كانت المادة تتجزأ إلى عناصر"
+            },
+            {
+                question: "عندما تتحد ذرتان من الهيدروجين مع ذرة من الأوكسجين يتكون:",
+                options: [
+                    "أ. غاز الأوكسجين",
+                    "ب. الماء",
+                    "ج. بخار الهيدروجين"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن اتحاد H₂ و O ينتج مركب الماء H₂O"
+            },
+            {
+                question: "إذا أذبت 5 جم من السكر في 95 جم من الماء فإن كتلة المحلول تساوي:",
+                options: [
+                    "أ. 100 جم",
+                    "ب. 90 جم",
+                    "ج. 105 جم"
+                ],
+                correctAnswer: 0,
+                explanation: "كتلة المحلول = المذاب + المذيب = 5 + 95 = 100 جم"
+            },
+            {
+                question: "يمكن فصل الرمل عن الماء بواسطة:",
+                options: [
+                    "أ. الترشيح",
+                    "ب. التقطير",
+                    "ج. التبخر"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن الرمل لا يذوب في الماء ويمكن إزالته باستخدام ورق ترشيح"
+            },
+            {
+                question: "لحساب النسبة المئوية للمركب نحتاج إلى:",
+                options: [
+                    "أ. كتلة العنصر وكتلة المركب",
+                    "ب. حجم العنصر فقط",
+                    "ج. كتلة المذيب فقط"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن النسبة تعتمد على مقارنة كتلة العنصر بكتلة المركب الكلية"
+            },
+            {
+                question: "عند تسخين مركب الماء ينتج:",
+                options: [
+                    "أ. الهيدروجين والأوكسجين",
+                    "ب. الكربون والنيتروجين",
+                    "ج. بخار الماء"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن التسخين يكسر الروابط بين عناصر المركب"
+            },
+            {
+                question: "لفصل الملح عن الماء يُستخدم:",
+                options: [
+                    "أ. التبخر",
+                    "ب. التقطير",
+                    "ج. الترشيح"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن التبخر يزيل الماء ويترك الملح المتبقي"
+            },
+            {
+                question: "يستخدم قانون النسبة المئوية للكتلة لحساب:",
+                options: [
+                    "أ. نسبة العنصر في المركب",
+                    "ب. حجم المادة",
+                    "ج. درجة الغليان"
+                ],
+                correctAnswer: 0,
+                explanation: "لأنه يحدد مقدار العنصر داخل المركب من خلال الكتلة"
+            },
+            {
+                question: "عند إذابة كمية كبيرة من السكر في كمية قليلة من الماء نحصل على محلول:",
+                options: [
+                    "أ. مركز",
+                    "ب. مخفف",
+                    "ج. مشبع"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن تركيز المذاب مرتفع مقارنة بالمذيب"
+            },
+            {
+                question: "قارن بين العنصر والمركب من حيث عدد الذرات.",
+                options: [
+                    "أ. العنصر نوع واحد، المركب نوعان أو أكثر",
+                    "ب. كلاهما نوع واحد",
+                    "ج. كلاهما نوعان مختلفان"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن العنصر يتكوّن من ذرة واحدة بينما المركب من اتحاد عناصر متعددة"
+            },
+            {
+                question: "عند تحليل الماء كهربائيًا نحصل على:",
+                options: [
+                    "أ. ذرات هيدروجين فقط",
+                    "ب. غازي الهيدروجين والأوكسجين",
+                    "ج. محلول جديد"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن التحليل الكهربائي يفصل العناصر المكوّنة للماء"
+            },
+            {
+                question: "السبب في ثبات تركيب المركب هو:",
+                options: [
+                    "أ. لأنه خليط متجانس",
+                    "ب. لأن عناصره مرتبطة بنسب ثابتة",
+                    "ج. لأن له لونًا ثابتًا"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن المركب يتكوّن وفق قانون النسب الثابتة"
+            },
+            {
+                question: "عند مقارنة السكر والملح نجد أنهما:",
+                options: [
+                    "أ. عنصران نقيان",
+                    "ب. مركبان كيميائيان",
+                    "ج. محاليل متجانسة"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن كلاً منهما يتكوّن من أكثر من عنصر باتحاد كيميائي"
+            },
+            {
+                question: "يمكن التمييز بين المركب والمحلول من خلال:",
+                options: [
+                    "أ. ثبات النسبة بين المكونات",
+                    "ب. اللون فقط",
+                    "ج. الشكل البلوري"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن المركب له نسبة تركيب ثابتة بينما المحلول تختلف نسب مكوناته"
+            },
+            {
+                question: "تحليل ثاني أكسيد الكربون ينتج:",
+                options: [
+                    "أ. كربون وأوكسجين",
+                    "ب. هيدروجين وأوكسجين",
+                    "ج. كربون وهيدروجين"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن CO₂ يحتوي على عنصري الكربون والأوكسجين فقط"
+            },
+            {
+                question: "عند مزج الرمل والحديد يمكن فصلهما باستخدام:",
+                options: [
+                    "أ. مغناطيس",
+                    "ب. التقطير",
+                    "ج. الترشيح"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن الحديد ينجذب للمغناطيس بينما الرمل لا ينجذب"
+            },
+            {
+                question: "السبب في أن العناصر والمركبات مواد نقية هو:",
+                options: [
+                    "أ. لثبات تركيبها",
+                    "ب. لأنها خليط من مواد مختلفة",
+                    "ج. لأنها تتغير بالحرارة"
+                ],
+                correctAnswer: 0,
+                explanation: "لأنها تمتلك تركيبًا محددًا لا يتغير من عينة لأخرى"
+            },
+            {
+                question: "اختر طريقة مناسبة لفصل الزيت عن الماء:",
+                options: [
+                    "أ. الترشيح",
+                    "ب. قمع الفصل",
+                    "ج. التقطير"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن الزيت والماء لا يمتزجان ويختلفان في الكثافة"
+            },
+            {
+                question: "يستنتج من قانون النسب الثابتة أن:",
+                options: [
+                    "أ. كل مركب له تركيب متغير",
+                    "ب. النسبة بين العناصر في المركب ثابتة دائمًا",
+                    "ج. العناصر تتغير في كل مرة"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن المركبات تتكوّن من نفس العناصر بنفس النسب دائمًا"
+            },
+            {
+                question: "لتقليل تركيز محلول ملحي يمكن:",
+                options: [
+                    "أ. إضافة مزيد من المذيب",
+                    "ب. تبخير الماء",
+                    "ج. زيادة المذاب"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن زيادة المذيب تخفف تركيز المحلول"
+            },
+            {
+                question: "أهمية دراسة العناصر والمركبات هي:",
+                options: [
+                    "أ. لفهم التفاعلات الكيميائية",
+                    "ب. لتغيير الألوان فقط",
+                    "ج. لتزيين المعامل"
+                ],
+                correctAnswer: 0,
+                explanation: "لأنها أساس فهم تركيب المواد وسلوكها في الطبيعة"
+            },
+            {
+                question: "قيّم العبارة: \"الماء عنصر كيميائي\"",
+                options: [
+                    "أ. صحيحة",
+                    "ب. خاطئة",
+                    "ج. صحيحة جزئيًا"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن الماء مركب يتكوّن من عنصرين مختلفين هما الهيدروجين والأوكسجين"
+            },
+            {
+                question: "تدل تجربة ذوبان السكر في الماء على أن:",
+                options: [
+                    "أ. السكر تغير كيميائيًا",
+                    "ب. السكر ذاب فيزيائيًا دون تغيير",
+                    "ج. تكوّن مركب جديد"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن الذوبان عملية فيزيائية لا تنتج مادة جديدة"
+            },
+            {
+                question: "لتكوين مركب جديد يجب أن:",
+                options: [
+                    "أ. تتفاعل عناصر بنسب ثابتة",
+                    "ب. تخلط عناصر دون تفاعل",
+                    "ج. تسخن فقط"
+                ],
+                correctAnswer: 0,
+                explanation: "لأن التفاعل الكيميائي ينتج مركبًا بنسبة ثابتة من العناصر"
+            },
+            {
+                question: "عند زيادة المذاب حتى لا يذوب أكثر يصبح المحلول:",
+                options: [
+                    "أ. مركز",
+                    "ب. مشبع",
+                    "ج. مخفف"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن المحلول المشبع لا يمكنه إذابة المزيد من المذاب"
+            },
+            {
+                question: "أهمية قانون النسبة المئوية أنه:",
+                options: [
+                    "أ. يحدد كتلة العنصر في المركب",
+                    "ب. يحدد اللون",
+                    "ج. يقيس درجة الحرارة"
+                ],
+                correctAnswer: 0,
+                explanation: "لأنه يستخدم لمعرفة النسب الدقيقة للعناصر في المركبات"
+            },
+            {
+                question: "عند تبريد المحلول المشبع ينتج:",
+                options: [
+                    "أ. زيادة الذوبان",
+                    "ب. ترسب المذاب الزائد",
+                    "ج. اختفاء المذاب"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن انخفاض درجة الحرارة يقلل من الذوبان فيترسب المذاب"
+            },
+            {
+                question: "السبب في اعتبار الماء مذيبًا عامًّا هو:",
+                options: [
+                    "أ. لأنه عديم اللون",
+                    "ب. لأنه يذيب مواد كثيرة",
+                    "ج. لأنه مركب نقي"
+                ],
+                correctAnswer: 1,
+                explanation: "لأن قطبية جزيئاته تجعله قادرًا على إذابة معظم المواد"
+            },
+            {
+                question: "تُعد النسبة المئوية للكتلة مفيدة لأنها:",
+                options: [
+                    "أ. تساعد على تحديد تركيب المركبات بدقة",
+                    "ب. تستخدم فقط في الفيزياء",
+                    "ج. لا علاقة لها بالكيمياء"
+                ],
+                correctAnswer: 0,
+                explanation: "لأنها أداة دقيقة لمعرفة كمية كل عنصر في المركبات المختلفة"
+            }
+        ];
+
+        // متغيرات التطبيق
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = [];
+        let timer;
+        let timeLeft = 30 * 60; // 30 دقيقة بالثواني
+        let soundsEnabled = true;
+
+        // عناصر DOM
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const studentNameInput = document.getElementById('student-name');
+        const studentClassSelect = document.getElementById('student-class');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedback = document.getElementById('feedback');
+        const progressText = document.getElementById('progress-text');
+        const progressFill = document.getElementById('progress-fill');
+        const timerDisplay = document.getElementById('timer');
+        const scoreDisplay = document.getElementById('score');
+        const studentInfo = document.getElementById('student-info');
+        const feedbackSummary = document.getElementById('feedback-summary');
+        const soundToggle = document.getElementById('sound-toggle');
+
+        // تهيئة الأصوات
+        const correctSound = new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==");
+        const incorrectSound = new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==");
+
+        // أحداث
+        startBtn.addEventListener('click', startQuiz);
+        nextBtn.addEventListener('click', nextQuestion);
+        restartBtn.addEventListener('click', restartQuiz);
+        soundToggle.addEventListener('click', toggleSounds);
+
+        // بدء الاختبار
+        function startQuiz() {
+            if (!studentNameInput.value || !studentClassSelect.value) {
+                alert('يرجى إدخال اسم الطالب واختيار الشعبة');
+                return;
+            }
+            
+            startScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            
+            loadQuestion();
+            startTimer();
+        }
+
+        // تحميل السؤال الحالي
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            questionText.textContent = question.question;
+            
+            optionsContainer.innerHTML = '';
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('option');
+                optionElement.textContent = option;
+                optionElement.dataset.index = index;
+                optionElement.addEventListener('click', selectOption);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            progressText.textContent = `السؤال ${currentQuestion + 1} من ${questions.length}`;
+            progressFill.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+            
+            feedback.classList.add('hidden');
+            nextBtn.disabled = true;
+        }
+
+        // اختيار إجابة
+        function selectOption(e) {
+            const selectedOption = e.target;
+            const selectedIndex = parseInt(selectedOption.dataset.index);
+            
+            // إزالة التحديد من جميع الخيارات
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // تحديد الخيار المختار
+            selectedOption.classList.add('selected');
+            
+            // تمكين زر التالي
+            nextBtn.disabled = false;
+            
+            // حفظ الإجابة
+            userAnswers[currentQuestion] = selectedIndex;
+        }
+
+        // الانتقال إلى السؤال التالي
+        function nextQuestion() {
+            const selectedOption = document.querySelector('.option.selected');
+            if (!selectedOption) return;
+            
+            const selectedIndex = parseInt(selectedOption.dataset.index);
+            const correctIndex = questions[currentQuestion].correctAnswer;
+            
+            // التحقق من الإجابة
+            if (selectedIndex === correctIndex) {
+                score++;
+                selectedOption.classList.add('correct');
+                feedback.textContent = `إجابة صحيحة! ${questions[currentQuestion].explanation}`;
+                feedback.classList.remove('incorrect');
+                feedback.classList.add('correct');
+                
+                if (soundsEnabled) {
+                    correctSound.play();
+                }
+            } else {
+                selectedOption.classList.add('incorrect');
+                document.querySelectorAll('.option')[correctIndex].classList.add('correct');
+                feedback.textContent = `إجابة خاطئة! ${questions[currentQuestion].explanation}`;
+               
